@@ -5,6 +5,7 @@
 const CACHE_NAME = "ifa-na-mesa-v3";
 
 const ARQUIVOS = [
+    "./",
     "./index.html",
     "./receita.html",
     "./sobre.html",
@@ -12,11 +13,11 @@ const ARQUIVOS = [
     "./script.js",
     "./app.js",
     "./manifest.webmanifest",
-    "./icons/192px.webp",
-    "./icons/512px.webp",
-    "./icons/apple-touch-icon.png"
-];
 
+    // Ícones corretos em PNG
+    "./icons/192px.png",
+    "./icons/512px.png"
+];
 // =====================================================
 // INSTALAÇÃO
 // =====================================================
