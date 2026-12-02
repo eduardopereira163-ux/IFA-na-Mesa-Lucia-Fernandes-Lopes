@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "IFA na Mesa - Lúcia Fernandes Lopes",
+  "short_name": "IFA na Mesa",
+  "description": "Receitas saudáveis e sustentáveis criadas pelos alunos da Escola Lúcia Fernandes Lopes.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#202bd1",
+  "icons": [
+    {
+      "src": "./icons/192px.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/512px.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
