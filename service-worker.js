@@ -1,13 +1,10 @@
 // =====================================================
-// service-worker.js - IFA na Mesa
+// SERVICE WORKER - IFA NA MESA
 // =====================================================
 
-// Versão do cache
-const CACHE_NAME = "ifa-na-mesa-v2";
+const CACHE_NAME = "ifa-na-mesa-v3";
 
-// Arquivos essenciais do aplicativo
-const ARQUIVOS_INICIAIS = [
-    "./",
+const ARQUIVOS = [
     "./index.html",
     "./receita.html",
     "./sobre.html",
@@ -15,8 +12,6 @@ const ARQUIVOS_INICIAIS = [
     "./script.js",
     "./app.js",
     "./manifest.webmanifest",
-
-    // Ícones
     "./icons/192px.webp",
     "./icons/512px.webp",
     "./icons/apple-touch-icon.png"
@@ -26,17 +21,38 @@ const ARQUIVOS_INICIAIS = [
 // INSTALAÇÃO
 // =====================================================
 
-self.addEventListener("install", (evento) => {
+self.addEventListener("install", evento => {
 
-    evento.waitUntil((async () => {
+    evento.waitUntil(
 
-        const cache = await caches.open(CACHE_NAME);
+        (async () => {
 
-        await cache.addAll(ARQUIVOS_INICIAIS);
+            const cache = await caches.open(CACHE_NAME);
 
-        await self.skipWaiting();
+            // Salva os arquivos individualmente.
+            // Um arquivo ausente não impede os demais de serem salvos.
 
-    })());
+            await Promise.allSettled(
+
+                ARQUIVOS.map(async arquivo => {
+
+                    const resposta = await fetch(arquivo);
+
+                    if (!resposta.ok) {
+                        throw new Error("Erro ao carregar: " + arquivo);
+                    }
+
+                    await cache.put(arquivo, resposta);
+
+                })
+
+            );
+
+            await self.skipWaiting();
+
+        })()
+
+    );
 
 });
 
@@ -44,34 +60,38 @@ self.addEventListener("install", (evento) => {
 // ATIVAÇÃO
 // =====================================================
 
-self.addEventListener("activate", (evento) => {
+self.addEventListener("activate", evento => {
 
-    evento.waitUntil((async () => {
+    evento.waitUntil(
 
-        const nomesCaches = await caches.keys();
+        (async () => {
 
-        await Promise.all(
+            const cachesExistentes = await caches.keys();
 
-            nomesCaches
-                .filter((nome) =>
-                    nome.startsWith("ifa-na-mesa-") &&
-                    nome !== CACHE_NAME
-                )
-                .map((nome) => caches.delete(nome))
+            await Promise.all(
 
-        );
+                cachesExistentes
+                    .filter(nome =>
+                        nome.startsWith("ifa-na-mesa-") &&
+                        nome !== CACHE_NAME
+                    )
+                    .map(nome => caches.delete(nome))
 
-        await self.clients.claim();
+            );
 
-    })());
+            await self.clients.claim();
+
+        })()
+
+    );
 
 });
 
 // =====================================================
-// PÁGINAS E ARQUIVOS
+// BUSCAR PÁGINAS E ARQUIVOS
 // =====================================================
 
-async function buscarNaRedeOuCache(request) {
+async function buscarArquivo(request) {
 
     const cache = await caches.open(CACHE_NAME);
 
@@ -79,7 +99,7 @@ async function buscarNaRedeOuCache(request) {
 
         const resposta = await fetch(request);
 
-        if (resposta && resposta.ok) {
+        if (resposta.ok) {
 
             await cache.put(request, resposta.clone());
 
@@ -89,60 +109,55 @@ async function buscarNaRedeOuCache(request) {
 
     } catch (erro) {
 
-        // Procura o arquivo salvo, ignorando parâmetros da URL.
-        const arquivoSalvo = await cache.match(
+        const salvo = await cache.match(
             request,
             { ignoreSearch: true }
         );
 
-        if (arquivoSalvo) {
-            return arquivoSalvo;
+        if (salvo) {
+            return salvo;
         }
 
-        // Última alternativa para navegação offline.
         if (request.mode === "navigate") {
 
-            const paginaInicial = await cache.match("./index.html");
+            const inicio = await cache.match("./index.html");
 
-            if (paginaInicial) {
-                return paginaInicial;
+            if (inicio) {
+                return inicio;
             }
 
         }
 
-        return new Response(
-            "Conteúdo indisponível sem conexão. Conecte-se à internet e tente novamente.",
-            {
-                status: 503,
-                headers: {
-                    "Content-Type": "text/plain; charset=utf-8"
-                }
+        return new Response("Você está sem internet.", {
+            status: 503,
+            headers: {
+                "Content-Type": "text/plain; charset=utf-8"
             }
-        );
+        });
 
     }
 
 }
 
 // =====================================================
-// IMAGENS
+// BUSCAR IMAGENS
 // =====================================================
 
 async function buscarImagem(request) {
 
     const cache = await caches.open(CACHE_NAME);
 
-    const imagemSalva = await cache.match(request);
+    const imagem = await cache.match(request);
 
-    if (imagemSalva) {
-        return imagemSalva;
+    if (imagem) {
+        return imagem;
     }
 
     try {
 
         const resposta = await fetch(request);
 
-        if (resposta && resposta.ok) {
+        if (resposta.ok) {
 
             await cache.put(request, resposta.clone());
 
@@ -153,8 +168,7 @@ async function buscarImagem(request) {
     } catch (erro) {
 
         return new Response("", {
-            status: 504,
-            statusText: "Imagem ainda não disponível offline"
+            status: 504
         });
 
     }
@@ -162,16 +176,15 @@ async function buscarImagem(request) {
 }
 
 // =====================================================
-// INTERCEPTAÇÃO DAS REQUISIÇÕES
+// INTERCEPTAR REQUISIÇÕES
 // =====================================================
 
-self.addEventListener("fetch", (evento) => {
+self.addEventListener("fetch", evento => {
 
     const request = evento.request;
 
     const url = new URL(request.url);
 
-    // Ignora requisições externas e métodos diferentes de GET.
     if (
         request.method !== "GET" ||
         url.origin !== self.location.origin
@@ -179,7 +192,6 @@ self.addEventListener("fetch", (evento) => {
         return;
     }
 
-    // Imagens
     if (request.destination === "image") {
 
         evento.respondWith(buscarImagem(request));
@@ -188,7 +200,6 @@ self.addEventListener("fetch", (evento) => {
 
     }
 
-    // Demais arquivos e páginas
-    evento.respondWith(buscarNaRedeOuCache(request));
+    evento.respondWith(buscarArquivo(request));
 
 });

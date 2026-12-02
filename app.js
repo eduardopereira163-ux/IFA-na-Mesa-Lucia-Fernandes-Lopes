@@ -1,6 +1,5 @@
 // =====================================================
-// app.js - IFA na Mesa
-// Registra o Service Worker para habilitar a PWA.
+// REGISTRO DO APLICATIVO PWA
 // =====================================================
 
 if ("serviceWorker" in navigator) {
@@ -11,29 +10,23 @@ if ("serviceWorker" in navigator) {
 
             const registro = await navigator.serviceWorker.register(
                 "./service-worker.js",
-                { scope: "./" }
+                {
+                    scope: "./"
+                }
             );
 
-            console.log(
-                "IFA na Mesa: Service Worker registrado com sucesso.",
-                registro.scope
-            );
+            console.log("PWA registrada com sucesso!");
+
+            await navigator.serviceWorker.ready;
+
+            console.log("Service Worker está ativo!");
 
         } catch (erro) {
 
-            console.error(
-                "Não foi possível registrar o Service Worker:",
-                erro
-            );
+            console.error("Erro ao registrar PWA:", erro);
 
         }
 
     });
-
-} else {
-
-    console.warn(
-        "Este navegador não oferece suporte a Service Workers."
-    );
 
 }
