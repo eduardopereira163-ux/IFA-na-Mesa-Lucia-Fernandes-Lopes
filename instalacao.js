@@ -38,11 +38,9 @@ window.addEventListener("beforeinstallprompt", (evento) => {
     mostrarAviso();
 });
 
-// Mostra o aviso depois que a página carregar.
-window.addEventListener("load", () => {
-    setTimeout(() => {
-        mostrarAviso();
-    }, 1000);
+// Mostra o aviso assim que o HTML terminar de carregar.
+window.addEventListener("DOMContentLoaded", () => {
+    mostrarAviso();
 });
 
 // Botão INSTALAR.
