@@ -271,7 +271,7 @@ const bancoDeReceitas = {
     turma: "1ª Série 1",
     porcoes: "não informado",
     tempoPreparo: "20 a 30 min",
-    ingredientes: "Massa: 1 couve-flor média, 1 ovo, 2 colheres de sopa de queijo parmesão ralado, orégano a gosto, alho em pó a gosto e uma pitada de sal. Cobertura: molho de tomate natural, queijo mussarela, tomate-cereja, manjericão fresco e orégano.",
+    ingredientes: "Massa: 1 couve-flor média, 1 ovo, 2 colheres de sopa de queijo parmesão ralado, orégano a gosto, alho em pó a gosto e uma pitada de sal. Cobertura: molho de tomate natural, queijo muçarela, tomate-cereja, manjericão fresco e orégano.",
     modoPreparo: "Lave bem a couve-flor, separe os floretes e triture no processador até ficar parecida com uma farinha. Coloque a couve-flor triturada em um pano limpo e esprema para retirar o excesso de água. Misture a couve-flor com o ovo, o parmesão e os temperos. Espalhe a massa em uma forma com papel-manteiga, formando um círculo. Asse a 200 °C por aproximadamente 15 a 20 minutos, até dourar. Adicione o molho de tomate, a mussarela e os tomatinhos. Volte ao forno por mais 5 a 10 minutos, até derreter o queijo. Finalize com manjericão."
   },
 
@@ -656,7 +656,7 @@ const bancoDeReceitas = {
     turma: "1ª Série 2",
     porcoes: "não informado",
     tempoPreparo: "não informado",
-    ingredientes: "2 batatas grandes, 200 g de carne moída, 1/2 cebola picada, 1 tomate picado, 1 dente de alho, 2 fatias de queijo mussarela, azeite, sal, páprica e orégano (opcionais) e cheiro-verde.",
+    ingredientes: "2 batatas grandes, 200 g de carne moída, 1/2 cebola picada, 1 tomate picado, 1 dente de alho, 2 fatias de queijo muçarela, azeite, sal, páprica e orégano (opcionais) e cheiro-verde.",
     modoPreparo: "Lave as batatas e cozinhe até ficarem macias. Depois, corte ao meio e retire um pouco do miolo para abrir espaço para o recheio. Em uma panela, refogue a cebola e o alho com um fio de azeite. Acrescente a carne moída e os temperos. Adicione o tomate picado e o molho de tomate. Misture e deixe cozinhar até a carne ficar bem cozida. Recheie as batatas com a carne moída e finalize com queijo mussarela por cima. Leve ao forno preaquecido a 180 °C por aproximadamente 10 a 15 minutos, até o queijo derreter."
   },
 
