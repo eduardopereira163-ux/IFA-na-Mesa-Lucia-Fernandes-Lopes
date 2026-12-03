@@ -228,7 +228,7 @@ Final da página Sobre
   justify-content: center;
   gap: 8px;
   width: 100%;
-  max-width: 320px; 
+  max-width: 460px; 
   /* <--- MUDE SÓ ESSE NÚMERO (ex: 100px, 160px, 200px) */
   background-color: #242424;
   border: 1px solid #3a3a3a;
@@ -1254,4 +1254,7 @@ aqui faz aparecer um botao para voltar para o topo da página quando o usuário 
         font-size: 13px;
     }
 
+}
+.titulo-receita{
+    color: var(--vermelho-escuro);
 }

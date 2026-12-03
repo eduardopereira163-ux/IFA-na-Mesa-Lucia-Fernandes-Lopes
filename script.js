@@ -960,6 +960,87 @@ const bancoDeReceitas = {
   },
 };
 
+// ==========================================
+// FORMATAÇÃO DOS INGREDIENTES E DO MODO DE PREPARO
+// ==========================================
+
+// Divide os ingredientes pelas vírgulas e monta duas colunas numeradas.
+// A ordem fica assim: 1 e 3 na primeira linha; 2 e 4 na segunda.
+function formatarIngredientes(elemento, texto) {
+    if (!elemento) return;
+
+    // Mantém o texto original do bancoDeReceitas sem alterá-lo.
+    const ingredientes = texto
+        .split(",")
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+
+    elemento.textContent = "";
+
+    const lista = document.createElement("div");
+    lista.className = "ingredientes-organizados";
+
+    // Em telas maiores, distribui os itens em duas colunas.
+    // Em celulares, usa uma coluna para facilitar a leitura.
+    const quantidadeLinhas = Math.ceil(ingredientes.length / 2);
+    lista.style.display = "grid";
+    lista.style.gridTemplateColumns = window.innerWidth <= 600 ? "1fr" : "repeat(2, minmax(0, 1fr))";
+    lista.style.gridTemplateRows = window.innerWidth <= 600
+        ? `repeat(${ingredientes.length}, auto)`
+        : `repeat(${quantidadeLinhas}, auto)`;
+    lista.style.gridAutoFlow = window.innerWidth <= 600 ? "row" : "column";
+    lista.style.columnGap = "28px";
+    lista.style.rowGap = "10px";
+    lista.style.width = "100%";
+
+    ingredientes.forEach((ingrediente, indice) => {
+        const item = document.createElement("div");
+        item.className = "ingrediente-item";
+        item.style.lineHeight = "1.5";
+        item.style.minWidth = "0";
+        const numero = document.createElement("span");
+numero.textContent = `${indice + 1} - `;
+numero.style.color = "#B91C1C"; // muda a cor as enumerações das receitas
+numero.style.fontWeight = "bold";
+
+const textoIngrediente = document.createTextNode(ingrediente);
+
+item.appendChild(numero);
+item.appendChild(textoIngrediente);
+        lista.appendChild(item);
+    });
+
+    elemento.appendChild(lista);
+}
+
+// Separa o modo de preparo em linhas, sem mudar o texto original da receita.
+function formatarModoPreparo(elemento, texto) {
+    if (!elemento) return;
+
+    elemento.textContent = "";
+
+    const etapas = texto
+        .split(/(?<=[.!?])\s+/)
+        .map(etapa => etapa.trim())
+        .filter(etapa => etapa.length > 0);
+
+    etapas.forEach(etapa => {
+        const paragrafo = document.createElement("p");
+        paragrafo.textContent = etapa;
+        paragrafo.style.margin = "0 0 12px 0";
+        paragrafo.style.lineHeight = "1.6";
+        elemento.appendChild(paragrafo);
+    });
+}
+
+// Reorganiza as colunas quando a tela muda de tamanho.
+window.addEventListener("resize", function () {
+    const elementoIngredientes = document.getElementById("Ingredientes");
+    if (elementoIngredientes && elementoIngredientes.dataset.textoOriginal) {
+        formatarIngredientes(elementoIngredientes, elementoIngredientes.dataset.textoOriginal);
+    }
+});
+
 // 2. Preenche a página da receita (só roda se estiver em receita.html)
 const tituloEl = document.getElementById("titulo");
 
@@ -973,8 +1054,18 @@ if (tituloEl) {
     document.getElementById("receita-img").src = receitaAtual.imagem;
     document.getElementById("aluno").textContent = receitaAtual.aluno;
     document.getElementById("turma").textContent = receitaAtual.turma;
-    document.getElementById("Ingredientes").textContent = receitaAtual.ingredientes;
-    document.getElementById("modo-preparo").textContent = receitaAtual.modoPreparo;
+    // Organiza os ingredientes em duas colunas numeradas.
+    const ingredientesEl = document.getElementById("Ingredientes");
+    if (ingredientesEl) {
+      ingredientesEl.dataset.textoOriginal = receitaAtual.ingredientes;
+      formatarIngredientes(ingredientesEl, receitaAtual.ingredientes);
+    }
+
+    // Coloca cada frase do modo de preparo em uma linha/parágrafo.
+    formatarModoPreparo(
+      document.getElementById("modo-preparo"),
+      receitaAtual.modoPreparo
+    );
 
     // Preenche rendimento e tempo caso esses elementos existam em receita.html.
     const porcoesEl = document.getElementById("porcoes");
