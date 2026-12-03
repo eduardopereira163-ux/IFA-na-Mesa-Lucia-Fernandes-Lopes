@@ -1117,3 +1117,141 @@ aqui faz aparecer um botao para voltar para o topo da página quando o usuário 
         font-size: 13px;
     }
 }
+
+/* =========================================
+   AVISO DE INSTALAÇÃO - IFA NA MESA
+   Utiliza as cores originais do site
+========================================= */
+
+/* Caixa principal do aviso */
+.aviso-instalacao {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 30px);
+    max-width: 430px;
+
+    /* Cores originais do site */
+    background: var(--bg-cards);
+    color: var(--texto-principal);
+
+    padding: 20px;
+    border-radius: 16px;
+
+    /* Borda e sombra */
+    border: 1px solid var(--vermelho-escuro);
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.45);
+
+    z-index: 10000;
+
+    /* Começa escondido */
+    display: none;
+}
+
+/* Organização da logo e do texto */
+.instalacao-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Imagem da logo */
+.instalacao-conteudo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Título do aviso */
+.instalacao-texto h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    color: var(--texto-principal);
+}
+
+/* Descrição do aviso */
+.instalacao-texto p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* Organização dos botões */
+.instalacao-botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Estilo geral dos botões */
+.instalacao-botoes button {
+    flex: 1;
+    padding: 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* Botão Agora não */
+#btnAgoraNao {
+    background: #30343F;
+    color: var(--texto-principal);
+}
+
+/* Botão Instalar */
+#btnInstalar {
+    background: var(--vermelho-destaque);
+    color: #FFFFFF;
+}
+
+/* Efeito ao passar o mouse */
+.instalacao-botoes button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    /* Ajusta o aviso para telas pequenas */
+    .aviso-instalacao {
+        bottom: 12px;
+        width: calc(100% - 24px);
+        padding: 16px;
+    }
+
+    /* Ajusta a logo */
+    .instalacao-conteudo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    /* Ajusta o texto */
+    .instalacao-texto h3 {
+        font-size: 16px;
+    }
+
+    .instalacao-texto p {
+        font-size: 12px;
+    }
+
+    /* Ajusta os botões */
+    .instalacao-botoes button {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+}
