@@ -11,9 +11,14 @@ const aviso = document.getElementById("avisoInstalacao");
 const botaoInstalar = document.getElementById("btnInstalar");
 const botaoAgoraNao = document.getElementById("btnAgoraNao");
 
-// Verifica se o usuário já dispensou o aviso.
-let avisoDispensado =
-    localStorage.getItem("avisoInstalacaoDispensado");
+// Verifica se o dispositivo é um celular ou tablet.
+function dispositivoMovel() {
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+// TESTE: permite mostrar o aviso novamente.
+localStorage.removeItem("avisoInstalacaoDispensado");
+
+let avisoDispensado = null;
 
 // Identifica se o site já está instalado.
 function aplicativoInstalado() {
@@ -21,13 +26,20 @@ function aplicativoInstalado() {
            window.navigator.standalone === true;
 }
 
-// Mostra o aviso personalizado.
+// Mostra o aviso somente em dispositivos móveis.
 function mostrarAviso() {
+
+    // Não mostra no computador.
+    if (!dispositivoMovel()) {
+        aviso.style.display = "none";
+        return;
+    }
+
+    // Não mostra se já foi dispensado ou instalado.
     if (!avisoDispensado && !aplicativoInstalado()) {
         aviso.style.display = "block";
     }
 }
-
 // O navegador informa quando a instalação automática está disponível.
 window.addEventListener("beforeinstallprompt", (evento) => {
     evento.preventDefault();
@@ -38,10 +50,18 @@ window.addEventListener("beforeinstallprompt", (evento) => {
     mostrarAviso();
 });
 
-// Mostra o aviso assim que o HTML terminar de carregar.
-window.addEventListener("DOMContentLoaded", () => {
+// Verifica se o HTML já terminou de carregar.
+if (document.readyState === "loading") {
+
+    // Se ainda estiver carregando, espera o HTML ficar pronto.
+    document.addEventListener("DOMContentLoaded", mostrarAviso);
+
+} else {
+
+    // Se já terminou, mostra o aviso imediatamente.
     mostrarAviso();
-});
+
+}
 
 // Botão INSTALAR.
 botaoInstalar.addEventListener("click", async () => {
