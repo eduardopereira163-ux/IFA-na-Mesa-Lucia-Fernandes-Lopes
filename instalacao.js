@@ -6,131 +6,102 @@
 // Guarda o evento de instalação enviado pelo navegador.
 let eventoInstalacao = null;
 
-// Seleciona os elementos do aviso.
+// Localiza os elementos do aviso no HTML.
 const aviso = document.getElementById("avisoInstalacao");
 const botaoInstalar = document.getElementById("btnInstalar");
 const botaoAgoraNao = document.getElementById("btnAgoraNao");
 
 // Verifica se o usuário já dispensou o aviso.
-const avisoDispensado =
+let avisoDispensado =
     localStorage.getItem("avisoInstalacaoDispensado");
 
-// Verifica se o site já está instalado.
+// Identifica se o site já está instalado.
 function aplicativoInstalado() {
-
-    return window.matchMedia("(display-mode: standalone)").matches
-        || window.navigator.standalone === true;
-
+    return window.matchMedia("(display-mode: standalone)").matches ||
+           window.navigator.standalone === true;
 }
 
-// Mostra o aviso de instalação.
+// Mostra o aviso personalizado.
 function mostrarAviso() {
-
-    if (
-        !avisoDispensado &&
-        !aplicativoInstalado()
-    ) {
-
+    if (!avisoDispensado && !aplicativoInstalado()) {
         aviso.style.display = "block";
-
     }
-
 }
 
-// O navegador informa quando a instalação está disponível.
+// O navegador informa quando a instalação automática está disponível.
 window.addEventListener("beforeinstallprompt", (evento) => {
-
-    // Impede que o navegador mostre o aviso padrão imediatamente.
     evento.preventDefault();
 
-    // Guarda o evento para usar quando clicar em Instalar.
+    // Guarda o evento para usar quando clicar no botão.
     eventoInstalacao = evento;
 
-    // Mostra nosso aviso personalizado.
     mostrarAviso();
-
 });
 
-// Botão para instalar o aplicativo.
+// Mostra o aviso depois que a página carregar.
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        mostrarAviso();
+    }, 1000);
+});
+
+// Botão INSTALAR.
 botaoInstalar.addEventListener("click", async () => {
 
-    // Se o navegador não disponibilizou a instalação,
-    // não existe janela de instalação para abrir.
-    if (!eventoInstalacao) {
+    // Se o navegador permitir a instalação automática.
+    if (eventoInstalacao) {
 
-        alert(
-            "A instalação ainda não está disponível neste navegador. " +
-            "Verifique se o site está em HTTPS e se pode ser instalado."
-        );
+        eventoInstalacao.prompt();
 
+        const resultado = await eventoInstalacao.userChoice;
+
+        if (resultado.outcome === "accepted") {
+            aviso.style.display = "none";
+        }
+
+        eventoInstalacao = null;
         return;
-
     }
 
-    // Solicita a instalação ao navegador.
-    eventoInstalacao.prompt();
+    // Instruções para iPhone e iPad.
+    const ehApple = /iphone|ipad|ipod/i.test(navigator.userAgent);
 
-    // Aguarda a escolha do usuário.
-    const resultado = await eventoInstalacao.userChoice;
-
-    // Se o usuário aceitou, fecha o aviso.
-    if (resultado.outcome === "accepted") {
-
-        aviso.style.display = "none";
-
+    if (ehApple) {
+        alert(
+            "Para instalar no iPhone:\n\n" +
+            "1. Abra o site pelo Safari.\n" +
+            "2. Toque em Compartilhar.\n" +
+            "3. Escolha Adicionar à Tela de Início."
+        );
+    } else {
+        // Instruções para navegadores sem instalação automática disponível.
+        alert(
+            "Para instalar o IFA na Mesa:\n\n" +
+            "1. Abra o menu do navegador.\n" +
+            "2. Procure por 'Instalar aplicativo' ou " +
+            "'Adicionar à tela inicial'.\n" +
+            "3. Siga as instruções."
+        );
     }
-
-    // O evento só pode ser utilizado uma vez.
-    eventoInstalacao = null;
-
 });
 
-// Botão para dispensar o aviso.
+// Botão AGORA NÃO.
 botaoAgoraNao.addEventListener("click", () => {
 
-    // Esconde o aviso.
     aviso.style.display = "none";
 
-    // Salva a escolha para não mostrar novamente.
-    localStorage.setItem(
-        "avisoInstalacaoDispensado",
-        "true"
-    );
+    // Guarda a escolha para não mostrar novamente.
+    localStorage.setItem("avisoInstalacaoDispensado", "true");
 
+    avisoDispensado = true;
 });
 
 // Detecta quando o aplicativo foi instalado.
 window.addEventListener("appinstalled", () => {
 
-    // Esconde o aviso.
     aviso.style.display = "none";
 
-    // Remove o aviso salvo.
     localStorage.removeItem("avisoInstalacaoDispensado");
 
+    avisoDispensado = null;
 });
-
-// Para navegadores que não oferecem o evento de instalação,
-// como o Safari do iPhone, não mostra o botão de instalação
-// automática. O usuário precisa usar Compartilhar > Adicionar à Tela de Início.
-if (!aplicativoInstalado() && !avisoDispensado) {
-
-    // No iPhone, mostra uma orientação específica.
-    const ehIphone = /iphone|ipad|ipod/i.test(navigator.userAgent);
-
-    if (ehIphone) {
-
-        mostrarAviso();
-
-        botaoInstalar.addEventListener("click", () => {
-
-            alert(
-                "No Safari, toque em Compartilhar e depois em " +
-                "'Adicionar à Tela de Início'."
-            );
-
-        });
-
-    }
-
-}
