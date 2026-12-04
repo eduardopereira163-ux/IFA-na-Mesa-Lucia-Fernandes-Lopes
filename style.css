@@ -1258,3 +1258,115 @@ aqui faz aparecer um botao para voltar para o topo da página quando o usuário 
 .titulo-receita{
     color: var(--vermelho-escuro);
 }
+
+
+
+/* =========================================
+   RESPONSIVIDADE EXCLUSIVA PARA NOTEBOOKS
+   ========================================= */
+
+/* Notebooks e telas de resolução intermediária */
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+
+    /* CONTEÚDO GERAL */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* CABEÇALHO */
+    header {
+        gap: 20px;
+        padding: 10px 20px;
+    }
+
+    header img {
+        max-width: 85px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    /* BOTÕES DO CABEÇALHO */
+    header .link-sobre {
+        right: 155px;
+    }
+
+    header .link-redes {
+        right: 20px;
+    }
+
+    /* BANNER */
+    .banner {
+        margin: 15px;
+        padding: 25px;
+        background-size: 85%;
+        background-position: right center;
+    }
+
+    .banner h1 {
+        font-size: 42px;
+    }
+
+    /* PESQUISA */
+    .pesquisa {
+        width: 60%;
+        max-width: 850px;
+    }
+
+    /* CATEGORIAS */
+    .grade-categorias {
+        gap: 12px;
+    }
+
+    .cartao-categoria {
+        max-width: 324px;
+    }
+
+    /* GRADE DE RECEITAS */
+    .cards-receitas {
+        max-width: 1100px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        padding: 0 15px;
+    }
+
+    .recipe-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* PÁGINA INDIVIDUAL DA RECEITA */
+    .pagina-receita {
+        gap: 25px;
+        margin: 35px 25px 80px;
+    }
+
+    .receita-img {
+        width: 320px;
+        height: 280px;
+        flex-shrink: 0;
+    }
+
+    .informações-receita {
+        margin-top: 60px;
+        font-size: 17px;
+    }
+
+    /* PÁGINA SOBRE */
+    .sobre-container {
+        width: 92%;
+        max-width: 1100px;
+    }
+
+    .sobre-conteudo {
+        gap: 18px;
+    }
+
+    /* RODAPÉ */
+    footer {
+        gap: 25px;
+        padding: 25px;
+    }
+
+}
